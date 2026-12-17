@@ -1,0 +1,13 @@
+name: Check organization profile
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Check banner, local references and game link
+        run: python3 .github/check_profile.py
